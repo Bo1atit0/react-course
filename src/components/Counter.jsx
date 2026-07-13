@@ -6,28 +6,21 @@ const Counter = () => {
 
   return (
     <>
-      <h1>Counter: {counter}</h1>
+      <h1>Counter: {countArray.toString()}</h1>
       <div>
         <button 
         onClick={() => {
-          setCounter((prevCounter) => prevCounter + 1 )
-          setCountArray((prevCountArray) => {
-            const updatedCountArray = [...prevCountArray, "+1"]
-            console.log(updatedCountArray)
-            return updatedCountArray;
-          })
+          // setCounter((prevCounter) => prevCounter + 1 )
+         setCountArray((prevCountArray) => [ ...prevCountArray, "+1"] )
         }}>Increment</button>
         <button 
         onClick={ () => {
-          setCounter(prevCounter => prevCounter - 1)
-          setCountArray((prevCountArry) => {
-            const updatedCountArray = [ ...prevCountArry, "-1"]
-            console.log(updatedCountArray)
-            return updatedCountArray;
-          })
+          // setCounter(prevCounter => prevCounter - 1)
+          setCountArray((prevCountArray) => 
+            [...prevCountArray, "-1"]          )
         }}
         >Decrement</button>
-        <button onClick={() => setCounter(0)}>Reset</button>
+        <button onClick={() => setCountArray([])}>Reset</button>
       </div>
     </>
   );
